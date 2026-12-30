@@ -6,4 +6,4 @@
 **Data:** all medicines are fictional samples (`medicines.json`). Verify disclosure requirements against the official UPFSDA notice before any real use.
 **Backend later:** replace `read`, `write` and `meds` in `script.js` with API calls and add authentication.
 **Libraries:** SheetJS and qrcodejs load from cdnjs.
-Theme (theme.css, theme.js) comes from blood-lab.html; the 3D scene loads three.js from jsDelivr.
+`rbc.js` is the 3D red blood cell effect from Blood Lab; it loads three.js from jsDelivr.

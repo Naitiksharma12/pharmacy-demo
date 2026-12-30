@@ -11,7 +11,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retur
 const write=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch{alert('Could not save. Browser storage is full or blocked.');return false}};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 function info(){
- const d={name:'Demo Medical Store',phone:'',whatsapp:'',address:'Sample address (not provided)',type:'retail',logo:'',licence:'SAMPLE – add drug licence number',pharmacist:'SAMPLE – add pharmacist name',regno:'SAMPLE – add registration number',hours:'9:00 AM – 9:00 PM (sample)',showPrices:'yes'};
+ const d={name:'Demo Store',phone:'',whatsapp:'',address:'Sample address (not provided)',type:'retail',logo:'',licence:'UP/DR/XXXX (Sample)',pharmacist:'Sample Pharmacist',regno:'UP/PH/XXXXX (Sample)',hours:'9:00 AM – 10:00 PM (sample)',showPrices:'yes'};
  for(const k of ['name','phone','whatsapp','address','type','logo'])if(Q.get(k))d[k]=clean(Q.get(k),k=='logo'?500:200);
  Object.assign(d,read().info);
  d.phone=phone(d.phone);d.whatsapp=phone(d.whatsapp);
@@ -22,7 +22,7 @@ function stamp(){const u=read().updated;return{text:u?new Date(u).toLocaleString
 function table(t,cols,rows,first,last){
  t.replaceChildren();const h=t.insertRow();if(first)h.append(el('th',''));
  cols.forEach(c=>h.append(el('th',LABEL[c])));if(last)h.append(el('th',''));
- rows.forEach(m=>{const r=t.insertRow();if(first)r.insertCell().append(first(m));cols.forEach(c=>r.insertCell().textContent=c=='saving'?(m.mrp-m.selling).toFixed(2):m[c]);if(last)r.insertCell().append(last(m))});
+ rows.forEach(m=>{const r=t.insertRow();if(first)r.insertCell().append(first(m));cols.forEach(c=>{const d=r.insertCell();d.textContent=c=='saving'?(m.mrp-m.selling).toFixed(2):m[c];if(c=='status')d.className=m[c]=='Available'?'in':'out'});if(last)r.insertCell().append(last(m))});
 }
 function csv(file,cols,rows){
  const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
@@ -42,17 +42,16 @@ if(!$('#public'))return;
 (async()=>{
  brand();const i=info(),all=await meds(),s=stamp(),hosp=i.type=='hospital';let page=0,list=all;
  const cols=COLS.filter(c=>c!='purchase'&&c!='selling'&&c!='category');
- if(hosp)cols.push('purchase','selling','saving');else if(i.showPrices=='yes')cols.push('selling');
- $('#kind').textContent=(hosp?'Hospital':'Retail')+' pharmacy. Licence, pharmacist, stock and price information in one public place.';
+ if(hosp)cols.push('purchase','selling','saving');else if(i.showPrices=='yes')cols.push('purchase','selling');
+ $('#kind').textContent=hosp?'Hospital Pharmacy':'Retail & General Pharmacy';
  [['Drug licence number',i.licence],['Appointed pharmacist',i.pharmacist],['Pharmacist registration number',i.regno],['Licensed premises',i.address],['Phone',i.phone||'Not provided'],['WhatsApp',i.whatsapp||'Not provided'],['Operating hours',i.hours],['Last information update',s.text]].forEach(([k,v])=>{const d=el('div');d.append(el('dt',k),el('dd',v));$('#details').append(d)});
- $('#late').hidden=!s.late;
- const inn=all.filter(m=>m.status=='Available').length;$('#mTotal').textContent=all.length;$('#mIn').textContent=inn;$('#mOut').textContent=all.length-inn;$('#mType').textContent=hosp?'Hospital':'Retail';
+ $('#late').hidden=!s.late;$('#updated').textContent=s.text;
  [...new Set(all.map(m=>m.category))].sort().forEach(c=>$('#cat').append(el('option',c)));
  function draw(){
   const q=$('#q').value.toLowerCase(),c=$('#cat').value,a=$('#avail').value,[k,d]=$('#sort').value.split(':');
-  list=all.filter(m=>(m.name+' '+m.generic).toLowerCase().includes(q)&&(!c||m.category==c)&&(!a||m.status==a)).sort((x,y)=>(k=='name'?x.name.localeCompare(y.name):x[k]-y[k])*d);
+  list=all.filter(m=>(m.name+' '+m.generic+' '+m.manufacturer).toLowerCase().includes(q)&&(!c||m.category==c)&&(!a||m.status==a)).sort((x,y)=>(k=='name'?x.name.localeCompare(y.name):x[k]-y[k])*d);
   const n=Math.max(1,Math.ceil(list.length/10));page=Math.min(page,n-1);
-  table($('#table'),cols,list.slice(page*10,page*10+10));
+  table($('#table'),cols,list.slice(page*10,page*10+10),m=>String(list.indexOf(m)+1));$('#table th').textContent='S. No.';
   $('#count').textContent=`Page ${page+1} of ${n} (${list.length} items)`;$('#prev').disabled=!page;$('#next').disabled=page>=n-1;
  }
  ['q','cat','avail','sort'].forEach(x=>$('#'+x).oninput=()=>{page=0;draw()});

@@ -4,33 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pharmacy demo</title>
-<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","@dimforge/rapier3d-compat":"https://unpkg.com/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"}}</script>
 </head>
 <body id="public">
-<section class="hero-story" id="top"><div class="hero-pin"><div class="hero-frame"><div id="scene" aria-label="Animated 3D red blood cells"></div>
-<div class="lab-hero"><header><a class="lab-brand" href="#home"><b id="logo"></b><span data-name></span></a></header>
-<main class="lab-intro" id="home" tabindex="-1"><nav class="lab-nav" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#info">Licence</a><a href="#stockprice">Stock</a><a href="#contact">Contact</a><a href="#qrsec">QR code</a></nav>
-<h1><span data-name></span> <span>licence, stock</span> <span>and prices.</span></h1></main>
-<aside class="lab-sample"><h2>At a glance.<br>Sample stock<br>information.</h2><dl class="sample-metrics"><div><dt>Medicines listed</dt><dd id="mTotal">–</dd></div><div><dt>Available</dt><dd id="mIn">–</dd></div><div><dt>Out of stock</dt><dd id="mOut">–</dd></div><div><dt>Pharmacy type</dt><dd id="mType">–</dd></div></dl><div class="sample-spectrum" aria-hidden="true"></div></aside>
-<footer class="lab-notes"><p class="lab-note" id="kind"></p><p class="lab-note">Search medicines by name or generic name and check availability.</p><p class="lab-note">Download the stock list and price list any time.</p><p class="lab-note">Questions about a medicine? Call or message the pharmacy.</p></footer></div></div></div></section>
-<section class="clinic-about" id="info" tabindex="-1"><p class="clinic-kicker">Pharmacy information</p>
-<h2 id="clinic-title"><span class="clinic-line">Licence, pharmacist and premises details,</span> <span class="clinic-line">published where every customer can read them.</span></h2>
-<ul class="clinic-benefits" role="list"><li class="clinic-benefit"><h3><span class="clinic-count">7</span> <span class="clinic-unit">day update check</span></h3><div class="clinic-scan" aria-hidden="true"><span class="clinic-scan-ruler"></span><span class="clinic-scan-target"></span></div><p>A warning appears when saved information is more than seven days old.</p></li><li class="clinic-benefit"><h3><span class="clinic-count">2</span> <span class="clinic-unit">downloadable lists</span></h3><div class="clinic-scan" aria-hidden="true"><span class="clinic-scan-ruler"></span><span class="clinic-scan-target"></span></div><p>Stock and price lists as files you can open in Excel.</p></li><li class="clinic-benefit"><h3><span class="clinic-count">1</span> <span class="clinic-unit">QR code</span></h3><div class="clinic-scan" aria-hidden="true"><span class="clinic-scan-ruler"></span><span class="clinic-scan-target"></span></div><p>Scan it at the counter to open this pharmacy page.</p></li></ul>
-<div class="ps"><p class="warn" id="late" hidden>This information has not been updated in the last seven days.</p><dl id="details"></dl></div></section>
-<div class="test-catalog" hidden><button class="test-expand"></button></div>
-<section class="ps" id="stockprice"><h2>Medicine stock and prices</h2><p class="warn">Demonstration data only. Medicine names, batches, stock and prices are samples.</p>
+<header class="head"><a class="logo" href="#home"><b id="logo"></b><span><strong data-name></strong><small id="kind"></small></span></a>
+<nav id="menu"><a href="#home">Home</a><a href="#stockprice">Medicines</a><a href="#info">Pharmacy Information</a><a href="#updates">Updates</a><a href="#contact">Contact</a><a data-page="admin.html">Owner demo</a></nav>
+<div class="acts"><a id="hphone" class="desk"></a><a id="hwa" class="btn primary desk" target="_blank" rel="noopener">WhatsApp</a><button class="mob" id="sbtn" aria-label="Search"><i data-i="search"></i></button><button class="mob" id="mbtn" aria-label="Menu"><i data-i="menu"></i></button></div></header>
+<div class="hero-story" id="home"><div class="hero-frame"><div id="scene" aria-hidden="true"></div>
+<div class="copy"><p class="pill"><span class="desk">Your health, our priority</span><span class="mob">Your Trusted Pharmacy</span></p>
+<h1 class="desk">Trusted Medicines for<em>A Healthier Tomorrow</em></h1><h1 class="mob">Trusted Medicines,<em>Clear Information</em></h1>
+<p>Pharmacy details, medicine stock and prices in one place. Transparent, updated and easy to check.</p>
+<a class="btn primary" href="#stockprice">Search Medicines →</a><a class="btn ghost" href="#info">View Licence Details</a></div></div></div>
+<div class="quick mob"><a href="#stockprice"><i data-i="pill"></i>Stock</a><a href="#info"><i data-i="shield"></i>Transparency</a><a href="#updates"><i data-i="cal"></i>Updates</a><a href="#contact"><i data-i="pin"></i>Store Info</a></div>
+<div class="cards">
+<div class="card find"><h3><span class="desk">Quick Search Medicine</span><span class="mob">Find a Medicine</span></h3><form class="qs"><input type="search" placeholder="Search by medicine, generic or manufacturer" aria-label="Find a medicine"><button class="primary"><i data-i="search"></i><span class="desk">Search</span></button></form></div>
+<div class="card browse"><h3>Browse by Category</h3><div><button class="cat " data-cat="Pain relief"><i data-i="pill"></i>Fever &amp; Pain</button><button class="cat " data-cat="Antibiotic"><i data-i="pill"></i>Antibiotics</button><button class="cat " data-cat="Heart"><i data-i="heart"></i>Heart Care</button><button class="cat " data-cat="Diabetes"><i data-i="drop"></i>Diabetes</button><button class="cat desk" data-cat="Respiratory"><i data-i="lungs"></i>Respiratory</button><button class="cat " data-cat="Supplement"><i data-i="leaf"></i>Vitamins</button><button class="cat " data-cat=""><i data-i="more"></i>More</button></div></div>
+<details class="card info" id="info" open><summary><h3>Pharmacy Information</h3></summary><dl id="details"></dl></details>
+<div class="card upd" id="updates"><p class="pill"><i data-i="cal"></i>Weekly Update</p><p>Last information update<strong id="updated"></strong></p><p>Medicine stock and price information is meant to be updated weekly.</p><p class="warn" id="late" hidden>Not updated in the last seven days.</p></div></div>
+<section class="ps" id="stockprice"><h2>Medicine Stock &amp; Price List <small>Demo data</small></h2><p class="warn">Demonstration data only. Medicine names, batches, stock and prices are samples.</p>
 <div class="bar"><input id="q" type="search" placeholder="Medicine or generic name" aria-label="Search"><select id="cat" aria-label="Category"><option value="">All categories</option></select><select id="avail" aria-label="Availability"><option value="">All availability</option><option>Available</option><option>Out of stock</option></select><select id="sort" aria-label="Sort"><option value="name:1">Name A to Z</option><option value="name:-1">Name Z to A</option><option value="mrp:1">MRP low to high</option><option value="mrp:-1">MRP high to low</option></select><button id="stock">Download stock list</button><button id="price">Download price list</button></div>
 <div class="scroll"><table id="table"></table></div><div class="bar"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div></section>
 <section class="ps" id="contact"><h2>Visit or contact us</h2><p id="contacts"></p><div class="bar"><a class="btn primary" id="call">Call pharmacy</a><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a></div><iframe id="map" title="Map" loading="lazy"></iframe></section>
 <section class="ps" id="qrsec" style="text-align:center"><h2>Scan to open this website</h2><div class="qr" id="qr"></div><div class="bar" style="justify-content:center"><button id="qrdl">Download QR</button><button id="qrprint">Print QR</button></div></section>
-<section class="ps" style="text-align:center"><p id="foot"></p><p>Unofficial demonstration. Not government approved and not a guarantee of regulatory compliance.</p><p>Developed by Crownfield Technologies</p></section>
-<footer class="site-footer"><a class="site-footer-brand" href="#top"><span data-name></span></a><nav aria-label="Footer"><a href="#info">Licence</a><a href="#stockprice">Stock</a><a href="#contact">Contact</a><a data-page="admin.html">Owner demo</a></nav></footer>
-<div id="studio"></div><div id="notice" role="status" aria-live="polite"></div>
-<div id="loading"><div class="scene-progress" role="progressbar" aria-label="Loading 3D scene" aria-valuenow="0"><span class="scene-progress-spinner" aria-hidden="true"></span><span class="scene-progress-value" aria-hidden="true">0%</span></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="script.js"></script>
+<footer><h2 data-name></h2><p id="foot"></p><p>Unofficial demonstration. Not government approved and not a guarantee of regulatory compliance.</p><p>Developed by Crownfield Technologies</p></footer>
+<nav class="tabs mob"><a href="#home"><i data-i="home"></i>Home</a><a href="#stockprice"><i data-i="pill"></i>Medicines</a><a href="#updates"><i data-i="bell"></i>Updates</a><a href="#contact"><i data-i="phone"></i>Contact</a></nav>
+<div id="notice" role="status"></div><div id="loading"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
-<script type="module" src="theme.js"></script>
+<script src="home.js"></script>
+<script type="module" src="rbc.js"></script>
 </body>
 </html>
