@@ -1,0 +1,19 @@
+:root{--accent:#eb596e;--red:#e90035;--ink:#25232a;--line:#eae8eb;--dark:#11151d;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",sans-serif}
+a{color:inherit}img{max-width:100%}
+:is(.ps,body:not(#public)) h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0;overflow-wrap:anywhere}
+:is(.ps,body:not(#public)) h2{font-size:clamp(38px,4vw,64px);text-align:center;margin-bottom:32px}
+.page{color:var(--ink)}section{width:min(92vw,1280px);margin:auto;padding:72px 0 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+:is(.ps,body:not(#public)) dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0}:is(.ps,body:not(#public)) dl div{background:#fff;padding:18px}:is(.ps,body:not(#public)) dt{color:#77727a;font-size:12px}:is(.ps,body:not(#public)) dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+input,select,button,.btn{font:inherit;padding:9px 14px;border:1px solid #d9d6dc;border-radius:10px;background:#fff;color:var(--ink)}
+button,.btn{cursor:pointer;text-decoration:none;font-size:13px;font-weight:700}.primary{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f6f6f7}
+.warn{background:#fff0f2;color:#9b0024;border-radius:10px;padding:12px 16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{display:grid;gap:4px;font-size:12px;font-weight:700}
+iframe{width:100%;height:320px;border:0;border-radius:16px}.qr{display:inline-block;padding:16px;background:#fff}
+@media print{body.printqr>*:not(#qrsec){display:none}body.printqr #qrsec .bar{display:none}}
+.top{background:#11151d;color:#fff;padding:36px 4vw;font:400 40px "Instrument Serif",serif}
